@@ -1,0 +1,82 @@
+{
+  "theme": "light",
+  "archetype": "1_organic_earthy",
+  "mood": "Editorial, distinctive, warm, recruiter-ready, highly competent.",
+  "colors": {
+    "background": "#F5F4F0",
+    "surface": "#FFFFFF",
+    "surface_glass": "rgba(255, 255, 255, 0.6)",
+    "text_primary": "#1C1C1A",
+    "text_secondary": "#5C5C56",
+    "brand_primary": "#D95D39",
+    "brand_secondary": "#4A5D4E",
+    "border": "rgba(28, 28, 26, 0.08)",
+    "accent_hover": "#C24F2D"
+  },
+  "typography": {
+    "headings": {
+      "family": "'Outfit', sans-serif",
+      "weight_strategy": "Bold/Black for high impact",
+      "tracking": "tracking-tight",
+      "avoid": ["Inter", "Roboto", "Open Sans", "Syne"]
+    },
+    "body": {
+      "family": "'IBM Plex Sans', sans-serif",
+      "weight_strategy": "Regular/Medium",
+      "leading": "leading-relaxed"
+    },
+    "mono": {
+      "family": "'IBM Plex Mono', monospace",
+      "usage": "Tags, overlines, tech stack labels, stats numbers"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous spacing. Use p-8 to p-16 for main sections. Use bento grids to break up standard layouts.",
+    "hero": "Asymmetric layout. Large fluid typography (text-5xl to text-6xl clamp). Profile picture placeholder on the right, perhaps overlapping with a decorative shape. 3 distinct CTAs.",
+    "sections": "Padding y-24 to y-32 for breathing room. Clear optical alignment.",
+    "about_me": "Mode A 'Tetris' grid. Mix square and tall cards for stats (Projects, Tech, GitHub).",
+    "services": "Grid layout with 1px borders, avoiding heavy drop shadows. Crisp and editorial.",
+    "education": "Staggered timeline or clean editorial cards. Avoid generic list views."
+  },
+  "components": {
+    "buttons": {
+      "primary": "Solid brand_primary (#D95D39) background, text-white, no rounded corners (rounded-none) or very slight (rounded-sm) for a sharp, confident look. Hover state translates Y (-translate-y-1) and adds shadow.",
+      "secondary": "Transparent background, 1px border of text_primary, text_primary color. Hover fills with text_primary and text-white."
+    },
+    "cards": "Subtle 1px border (border). No heavy drop shadows by default. Hover gives a slight lift and shadow-md.",
+    "navigation": "Sticky top, Crystal Glassmorphism (backdrop-blur-xl, bg-[#F5F4F0]/70, 1px bottom border).",
+    "tags": "IBM Plex Mono text, text-xs, uppercase, tracking-wider, rounded-full border border-border px-3 py-1."
+  },
+  "motion_and_interactions": {
+    "scroll": "Staggered fade-up and slight translate-y for section entries.",
+    "hover": "Scale tags slightly. Image placeholders zoom slightly on hover overflow-hidden.",
+    "progress_bars": "In the Skills section, animate width from 0 to target % on intersection using Framer Motion.",
+    "marquee": "Use a slow, organic marquee for areas of expertise or tech stack if applicable."
+  },
+  "images": [
+    {
+      "url": "https://images.unsplash.com/photo-1603484477859-abe6a73f9366?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxlZGl0b3JpYWwlMjBvcmdhbmljJTIwdGV4dHVyZSUyMHBhcGVyfGVufDB8fHx8MTc4MjU4MTI2NXww&ixlib=rb-4.1.0&q=85",
+      "category": "texture_overlay",
+      "description": "Optional: Use as a fixed background layer with mix-blend-multiply and very low opacity (3-5%) to give the site a tactile, editorial paper feel."
+    },
+    {
+      "url": "https://images.pexels.com/photos/34434151/pexels-photo-34434151.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "category": "abstract_decoration",
+      "description": "Use this black and white architectural shadow image inside a geometric mask (like a tall pill shape or arch) in the hero section or About section as a balancing decorative element."
+    }
+  ],
+  "accessibility_and_testing": {
+    "data_testid_rules": "All interactive and key informational elements MUST include a `data-testid` attribute. Use kebab-case and role-based naming (e.g., `data-testid=\"hero-contact-button\"`).",
+    "contrast": "Ensure text against brand_primary or text_primary meets APCA/WCAG standards."
+  },
+  "instructions_to_main_agent": [
+    "1. Setup fonts: Import 'Outfit', 'IBM Plex Sans', and 'IBM Plex Mono' from Google Fonts.",
+    "2. Use Framer Motion for scroll reveals, progress bar animations, and card hover effects.",
+    "3. Build the Github Projects fetch using standard `fetch` to `https://api.github.com/users/Manju03-MBR/repos`. Implement filtering chips (Front-End, Back-End, etc.) based on repository topics or languages.",
+    "4. Form: Build the Contact form using Shadcn Input/Textarea but style them to match the editorial theme (flat, sharp edges, distinct focus states).",
+    "5. Ensure the design avoids the 'AI slop' purple/yellow; strictly adhere to the Organic Earthy light theme with Terracotta and Moss accents.",
+    "6. Use `@phosphor-icons/react` or `lucide-react` for a refined, professional icon set.",
+    "7. Include all requested sections: Hero, About Me, Education, Skills & Expertise, Services, Projects, Internship Objective, Contact, and Footer.",
+    "8. MUST ensure all interactive elements contain `data-testid` attributes."
+  ]
+}
