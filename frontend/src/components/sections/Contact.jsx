@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
+import emailjs from "@emailjs/browser";
 import { toast } from "sonner";
 import { Mail, MapPin, Github, Linkedin, Send, Loader2 } from "lucide-react";
 import { profile } from "@/lib/data";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
+const EMAILJS_SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
 const cards = [
   { icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}`, testid: "contact-email" },
@@ -29,12 +33,31 @@ export default function Contact() {
     }
     setSending(true);
     try {
-      await axios.post(`${API}/contact`, form);
+      // Send the email via EmailJS (primary delivery)
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: form.name,
+          from_email: form.email,
+          reply_to: form.email,
+          subject: form.subject,
+          message: form.message,
+          name: form.name,
+          email: form.email,
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY }
+      );
+
+      // Mirror to MongoDB for record-keeping (non-blocking)
+      axios.post(`${API}/contact`, form).catch(() => {});
+
       toast.success("Message sent — I'll get back soon!");
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (err) {
-      const detail = err?.response?.data?.detail;
-      toast.error(typeof detail === "string" ? detail : "Could not send. Please try again.");
+      console.error("EmailJS error:", err);
+      const text = err?.text || err?.message || "Could not send. Please try again.";
+      toast.error(text);
     } finally {
       setSending(false);
     }
