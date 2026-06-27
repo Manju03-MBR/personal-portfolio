@@ -57,8 +57,10 @@ export default function Hero() {
               Contact Me
             </a>
             <a
-              href="#"
-              onClick={(e) => { e.preventDefault(); alert("Resume coming soon — Manjunatha will upload the PDF."); }}
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              download="Manjunatha-BR-Resume.pdf"
               data-testid="hero-download-resume"
               className="btn-secondary"
             >

@@ -10,6 +10,7 @@ export const profile = {
   linkedin: "Manjunath BR",
   linkedinUrl: "https://www.linkedin.com/in/manjunath-br/",
   avatar: "https://customer-assets.emergentagent.com/job_cse-portfolio-48/artifacts/2n3o3845_WhatsApp%20Image%202026-06-27%20at%2011.07.37%20PM.jpeg",
+  resumeUrl: "https://customer-assets.emergentagent.com/job_cse-portfolio-48/artifacts/hbqvpqjv_MBR%20CV.pdf",
   status: "Seeking Internship Opportunities",
 };
 
