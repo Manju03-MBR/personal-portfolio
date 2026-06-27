@@ -1,0 +1,30 @@
+{
+  "summary": "End-to-end first-finish testing for Manjunatha BR portfolio. Backend (7/7 endpoints) and frontend (all major sections, contact form integration, theme toggle, GitHub-driven projects, filters, mobile menu) all working. Mobile menu test produced a false negative due to selector visibility check, but screenshot confirms the menu opens correctly with all nav links visible.",
+  "tested_scope": ["backend", "frontend", "integration"],
+  "passed": [
+    "GET /api/ -> 200 {'message':'Manjunatha BR Portfolio API'}",
+    "GET /api/github/stats -> 200 with public_repos=4, total_stars=0, languages={TypeScript,Python,HTML}",
+    "GET /api/github/repos -> 200 with 3 repos (hygenix, Predictive-AI, LAW-AI-2) each having name/description/html_url/language/stargazers_count/forks_count",
+    "POST /api/contact (valid) -> 200 with generated UUID id + created_at; stored in MongoDB",
+    "POST /api/contact (invalid email) -> 422 validation error",
+    "POST /api/contact (empty fields) -> 422 with errors for name/email/subject/message",
+    "GET /api/contact -> 200 returning array sorted desc by created_at",
+    "Hero section: heading, profile image, 3 CTAs (view-projects, contact-me, download-resume) all visible",
+    "Navbar visible; theme-toggle switches html.dark class False<->True",
+    "About: stat-projects, stat-tech, stat-github, stat-journey all render",
+    "Education: education-section + education-item-0 render",
+    "Skills: skills-section + all 10 skill bars (skill-0..skill-9) render",
+    "Services: 6 service cards (service-0..service-5) render",
+    "Projects: project-filters present, 3 project cards rendered from live GitHub API, filter-front-end clickable",
+    "Internship: internship-connect-cta visible",
+    "Contact: form present, empty submit shows error toast, valid submit shows 'Message sent' success toast and clears form (verified visually + via MongoDB insert)",
+    "Footer: footer-github, footer-linkedin, footer-email, footer-top all present",
+    "Mobile (390x844): mobile-menu-toggle visible; tapping opens menu showing Home/About/Education/Skills/Services/Projects/Contact nav links (confirmed via screenshot)"
+  ],
+  "failed": [],
+  "action_items": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "Test scripted 1 false-negative on mobile-menu links visibility check (.first.is_visible() returned false), but screenshot confirms menu and links display correctly. No app code issue."
+}
