@@ -9,7 +9,7 @@ export const profile = {
   githubUrl: "https://github.com/Manju03-MBR",
   linkedin: "Manjunath BR",
   linkedinUrl: "https://www.linkedin.com/in/manjunath-br/",
-  avatar: "https://avatars.githubusercontent.com/u/206570080?v=4",
+  avatar: "https://customer-assets.emergentagent.com/job_cse-portfolio-48/artifacts/2n3o3845_WhatsApp%20Image%202026-06-27%20at%2011.07.37%20PM.jpeg",
   status: "Seeking Internship Opportunities",
 };
 
